@@ -1,5 +1,5 @@
 ---
-name: cps_standup
+name: cps_standup_ext
 description: Collects the CPS performance standup data (k6 KPIs, Groovy graphs, gaps, failures, endurance) from Nordix Jenkins and returns compact findings for the daily standup report.
 scripts:
   - name: run_report

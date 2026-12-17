@@ -1,11 +1,10 @@
 ---
-name: cps-standup-report
-description: Builds the CPS performance daily standup report (k6 KPIs, gaps, Groovy trends/failures, endurance) from Nordix Jenkins. Use when asked to run the standup report or the morning CPS performance check.
+name: cps-standup-report-ext
+description: (Extension copy, for testing next to the built-in cps-standup-report.) Builds the CPS performance daily standup report (k6 KPIs, gaps, Groovy trends/failures, endurance) from Nordix Jenkins. Use only when asked for the ext (extension) standup report.
 intents:
-  - run the standup report
-  - cps standup report
-  - morning cps performance check
-  - daily performance report
+  - run the ext standup report
+  - cps standup report ext
+  - extension standup report
 keywords:
   - cps
   - standup
@@ -17,8 +16,8 @@ keywords:
   - kpi
 tools: []
 abilities:
-  - cps_standup
-handover_summary: "Gets the compact findings from the cps_standup ability (Nordix Jenkins data), applies the standup rules and writes a one-page CPS performance report as text. Read-only: never changes Jenkins or files."
+  - cps_standup_ext
+handover_summary: "Gets the compact findings from the cps_standup_ext ability (Nordix Jenkins data), applies the standup rules and writes a one-page CPS performance report as text. Read-only: never changes Jenkins or files."
 can_handover_to: []
 required_handovers: []
 ---
@@ -31,7 +30,7 @@ A script collects the data and does all the maths. You apply the rules below, ju
 
 ## Step 1: get the findings
 
-Call the ability tool `cps_standup__run_report` once, with no arguments. It fetches the data from Nordix Jenkins (about 5 to 10 seconds) and returns the compact findings as text (about 10,000 characters). That text holds every value the rules below need.
+Call the ability tool `cps_standup_ext__run_report` once, with no arguments. It fetches the data from Nordix Jenkins (about 5 to 10 seconds) and returns the compact findings as text (about 10,000 characters). That text holds every value the rules below need.
 
 - Call it only once. Do not fetch Jenkins or read files any other way.
 - If the output ends with a `# WARNING` line about its size, or looks cut off, say so in the review notes and report only what you could read.

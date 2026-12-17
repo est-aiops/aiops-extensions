@@ -29,8 +29,8 @@ The `agents/` and `abilities/` folders use the same format as the built-in agent
 |---|---|---|
 | `common/agents/review.md` | `review` agent | Reviews a code change against the common and team review conventions. |
 | `common/conventions/review.md` | Common review conventions | Apply to every team. |
-| `cps/agents/cps-standup-report.md` | `cps-standup-report` agent | Daily CPS performance standup report. |
-| `cps/abilities/cps_standup/` | `cps_standup` ability | Collects the standup data from Nordix Jenkins. |
+| `cps/agents/cps-standup-report-ext.md` | `cps-standup-report-ext` agent | Daily CPS performance standup report. Test copy of the built-in `cps-standup-report`. |
+| `cps/abilities/cps_standup_ext/` | `cps_standup_ext` ability | Collects the standup data from Nordix Jenkins. Test copy of the built-in `cps_standup`. |
 | `cps/conventions/review.md` | CPS review conventions | Taken from the CPS repository's `AGENTS.md` and `.kiro/skills/`. |
 
 ## Conventions and the review agent
@@ -46,7 +46,7 @@ How aiops gives the agent the right team's conventions is part of loading this r
 
 ## Using this repository in aiops
 
-Not yet. aiops does not load this repository yet; that work is Jira AI-37. The CPS standup agent and ability are, for now, also still built into aiops.
+Not yet. aiops does not load this repository yet; that work is Jira AI-37. The CPS standup agent and ability are also still built into aiops. While the repository route is being built, the copies here end in `-ext` / `_ext` so both versions load side by side; the suffix goes once the built-in copies are removed.
 
 The plan: the repository is set once in the common `aiops.toml`, aiops downloads it into the `.aiops` workspace, and all teams' agents appear in aiops next to the built-in ones, in a "Community" tab. Each user chooses which agents they see with their personal roster (Jira AI-39).
 
